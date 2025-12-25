@@ -1,0 +1,27 @@
+﻿<Page x:Class="MasterPaul.Pages.HistoryPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="История">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Orientation="Horizontal" Background="#F0F0F0">
+            <Button Content="Назад" Click="BtnBack_Click" Margin="10" Padding="5"/>
+            <TextBlock Text="История реализации" VerticalAlignment="Center" FontSize="18" FontWeight="Bold"/>
+
+            <Button Content="Тест расчета материала" Click="BtnTestMaterial_Click" Margin="30,10,10,10" Padding="5" Background="#FFE6B0AA"/>
+        </StackPanel>
+
+        <DataGrid Name="HistoryGrid" Grid.Row="1" AutoGenerateColumns="False" IsReadOnly="True" Margin="10">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Продукция" Binding="{Binding ProductName}" Width="*"/>
+                <DataGridTextColumn Header="Количество" Binding="{Binding Quantity}" Width="100"/>
+                <DataGridTextColumn Header="Дата" Binding="{Binding SaleDate, StringFormat=d}" Width="100"/>
+            </DataGrid.Columns>
+        </DataGrid>
+    </Grid>
+</Page>

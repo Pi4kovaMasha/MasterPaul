@@ -1,0 +1,83 @@
+﻿<Page x:Class="MasterPaul.Pages.MaterialCalculationPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Расчет материалов"
+      FontFamily="Tw Cen MT, Arial, sans-serif">
+
+    <Page.Resources>
+        <Style TargetType="TextBlock">
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="Margin" Value="0,10,0,5"/>
+            <Setter Property="Foreground" Value="#333"/>
+        </Style>
+        <Style TargetType="TextBox">
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="Padding" Value="5"/>
+            <Setter Property="Height" Value="35"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+        <Style TargetType="ComboBox">
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="Padding" Value="5"/>
+            <Setter Property="Height" Value="35"/>
+        </Style>
+        <Style TargetType="Button">
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="Padding" Value="15,5"/>
+            <Setter Property="Margin" Value="5"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+    </Page.Resources>
+
+    <Grid Background="White">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Orientation="Horizontal" Background="#F0F0F0">
+            <Button Content="&lt; Назад" Click="BtnBack_Click" Background="Transparent" BorderBrush="Gray"/>
+            <TextBlock Text="Калькулятор материалов" VerticalAlignment="Center" FontSize="20" FontWeight="Bold" Margin="10,0"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="1" Margin="40,20" MaxWidth="600" HorizontalAlignment="Left">
+
+            <TextBlock Text="Выберите тип продукции:" />
+            <ComboBox Name="CmbProductType" DisplayMemberPath="TypeName" SelectedValuePath="ID"/>
+
+            <TextBlock Text="Выберите тип материала:" />
+            <ComboBox Name="CmbMaterialType" DisplayMemberPath="TypeName" SelectedValuePath="ID"/>
+
+            <TextBlock Text="Количество продукции (шт):" />
+            <TextBox Name="TxtCount" PreviewTextInput="OnlyInt_PreviewTextInput"/>
+
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0">
+                    <TextBlock Text="Параметр 1 (м):" />
+                    <TextBox Name="TxtParam1" ToolTip="Например: длина или ширина"/>
+                </StackPanel>
+
+                <StackPanel Grid.Column="2">
+                    <TextBlock Text="Параметр 2 (м):" />
+                    <TextBox Name="TxtParam2" ToolTip="Например: длина или ширина"/>
+                </StackPanel>
+            </Grid>
+
+            <Button Content="Рассчитать" Click="BtnCalculate_Click" Margin="0,20,0,10" FontWeight="Bold"/>
+
+            <Border BorderBrush="#333" BorderThickness="1" CornerRadius="5" Padding="10" Margin="0,10" Background="#FAFAFA">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="Необходимо материала: " FontWeight="Bold" Margin="0,0,10,0" VerticalAlignment="Center"/>
+                    <TextBlock Name="TxtResult" Text="-" FontSize="24" FontWeight="Bold" Foreground="#D32F2F" VerticalAlignment="Center"/>
+                </StackPanel>
+            </Border>
+
+        </StackPanel>
+    </Grid>
+</Page>
